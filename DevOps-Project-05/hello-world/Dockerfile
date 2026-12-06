@@ -1,4 +1,4 @@
-# Use a specific, stable version instead of latestu
+# Use a specific, stable version instead of latesti
 FROM tomcat:9.0-jdk11-corretto
 
 # Copy pre-configured webapps layout securely

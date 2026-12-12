@@ -1,4 +1,4 @@
-name: CI
+name: Pipeline
 
 on:
   push:
@@ -9,3 +9,4 @@ on:
     branches: [ "master" ]
     paths:
       - 'DevOps-Project-40/**'
+ 

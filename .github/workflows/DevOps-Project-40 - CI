@@ -1,0 +1,11 @@
+name: CI
+
+on:
+  push:
+    branches: [ "master" ]
+    paths:
+      - 'DevOps-Project-40/**'
+  pull_request:
+    branches: [ "master" ]
+    paths:
+      - 'DevOps-Project-40/**'

@@ -24,4 +24,19 @@ jobs:
       - name: Install frontend dependencies
         working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/frontend
         run: npm ci
- 
+        
+      - name: Build backend
+        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/backend
+        run: npm run build --if-present
+
+      - name: Build frontend
+        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/frontend
+        run: npm run build
+        
+      - name: Test backend
+        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/backend
+        run: npm test --if-present
+
+      - name: Test frontend
+        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/frontend
+        run: npm test --if-present

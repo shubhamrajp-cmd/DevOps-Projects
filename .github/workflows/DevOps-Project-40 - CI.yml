@@ -5,7 +5,7 @@ on:
     branches: [ "master" ]
     paths:
       - 'DevOps-Project-40/**'
- jobs:
+jobs:
   code:
     runs-on: ubuntu-latest
     steps:

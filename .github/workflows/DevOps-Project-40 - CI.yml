@@ -5,8 +5,23 @@ on:
     branches: [ "master" ]
     paths:
       - 'DevOps-Project-40/**'
-  pull_request:
-    branches: [ "master" ]
-    paths:
-      - 'DevOps-Project-40/**'
  
+ jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install backend dependencies
+        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/backend
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/frontend
+        run: npm ci

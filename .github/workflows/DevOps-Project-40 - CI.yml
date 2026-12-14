@@ -5,38 +5,44 @@ on:
     branches: [ "master" ]
     paths:
       - 'DevOps-Project-40/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+env:
+  APP_DIR: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS
+
 jobs:
   code:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout code
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            ${{ env.APP_DIR }}/backend/package-lock.json
+            ${{ env.APP_DIR }}/frontend/package-lock.json
 
       - name: Install backend dependencies
-        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/backend
+        working-directory: ${{ env.APP_DIR }}/backend
         run: npm ci
 
       - name: Install frontend dependencies
-        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/frontend
+        working-directory: ${{ env.APP_DIR }}/frontend
         run: npm ci
-        
+
+      - name: Test backend
+        working-directory: ${{ env.APP_DIR }}/backend
+        run: npm test --if-present
+
       - name: Build backend
-        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/backend
+        working-directory: ${{ env.APP_DIR }}/backend
         run: npm run build --if-present
 
       - name: Build frontend
-        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/frontend
+        working-directory: ${{ env.APP_DIR }}/frontend
         run: npm run build
-        
-      - name: Test backend
-        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/backend
-        run: npm test --if-present
-
-      - name: Test frontend
-        working-directory: DevOps-Project-40/Devops-Mega-Project-Jenkins-ArgoCD-EKS/frontend
-        run: npm test --if-present

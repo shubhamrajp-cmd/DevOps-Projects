@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Node.js
         uses: actions/setup-node@v4
@@ -46,6 +48,7 @@ jobs:
       - name: Build frontend
         working-directory: ${{ env.APP_DIR }}/frontend
         run: npm run build
+
       # SonarQube code quality analysis
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v9.0.0
@@ -55,5 +58,9 @@ jobs:
         with:
           projectBaseDir: ${{ env.APP_DIR }}
           args: >
+            -Dsonar.projectKey=three-tier-app
+            -Dsonar.projectName=three-tier-app
+            -Dsonar.sources=backend,frontend/src
+            -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/coverage/**
             -Dsonar.qualitygate.wait=true
             -Dsonar.qualitygate.timeout=300

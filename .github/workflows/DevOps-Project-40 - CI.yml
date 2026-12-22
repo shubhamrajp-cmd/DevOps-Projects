@@ -46,3 +46,14 @@ jobs:
       - name: Build frontend
         working-directory: ${{ env.APP_DIR }}/frontend
         run: npm run build
+      # SonarQube code quality analysis
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        with:
+          projectBaseDir: ${{ env.APP_DIR }}
+          args: >
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
